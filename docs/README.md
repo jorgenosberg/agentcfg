@@ -1,7 +1,6 @@
 # Agentcfg documentation
 
-The starting revision was `621575f80ac7afdd9ab7c4a85102ae5b7f14f8a4`.
-After merge, record the merged Agentcfg SHA in both sibling repositories when copying the shared files.
+The shared header first shipped in Agentcfg commit `1ad7eac19f6f7a0f5374b4165388449da73419b5`.
 
 ## Build from the repository root
 
@@ -27,12 +26,6 @@ mapping and mobile menu offsets in `docs/src/styles/docs.css`. Set the HTML
 product slug in `docs/src/middleware.ts` and keep Starlight's theme provider.
 Set the current product's URL to `import.meta.env.BASE_URL`, update the
 repository link and base, and use the public Agentcfg URL for Agentcfg.
-
-Both sibling Pages URLs returned 404 during review. Replace their README
-links in ProductNav and the integration guide once the destinations are live.
-
-- [Agentsbx](https://jorgenosberg.github.io/agentsbx/)
-- [Agentctl](https://jorgenosberg.github.io/agentctl/)
 
 Use text until the approved 20 px flat marks are available. Check the home
 page and quick start in light and dark at 320, 768 and 1440 px. Check the
