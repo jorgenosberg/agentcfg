@@ -1,0 +1,26 @@
+/* Set data-product on the html element. Follow Starlight's data-theme. */
+:root {
+  --family-bg: #ffffff;
+  --family-panel: #f5f6f8;
+  --family-border: #e3e5ea;
+  --family-ink: #17181c;
+  --family-muted: #505661;
+  --family-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --family-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --family-radius: 8px;
+  --family-space: 4px;
+  --family-measure: 72ch;
+}
+:root[data-theme="dark"] {
+  --family-bg: #15171c;
+  --family-panel: #1e2026;
+  --family-border: #30343e;
+  --family-ink: #eceef2;
+  --family-muted: #abb2c0;
+}
+[data-product="agentcfg"] { --family-accent: #2660BF; }
+[data-theme="dark"][data-product="agentcfg"] { --family-accent: #78ACFF; }
+[data-product="agentsbx"] { --family-accent: #007669; }
+[data-theme="dark"][data-product="agentsbx"] { --family-accent: #4DDAC2; }
+[data-product="agentctl"] { --family-accent: #7041BD; }
+[data-theme="dark"][data-product="agentctl"] { --family-accent: #B89AFF; }

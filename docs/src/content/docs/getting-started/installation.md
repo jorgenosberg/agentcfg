@@ -27,4 +27,12 @@ cd agentcfg
 make build
 ```
 
-Binaries land in `./bin/`.
+Use `./bin/agentcfg` or add the directory to your shell path.
+
+```sh
+export PATH="$PWD/bin:$PATH"
+```
+
+## Verify the installation
+
+Run `agentcfg --help`, then follow the [quick start](../quick-start/).

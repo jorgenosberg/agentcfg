@@ -3,12 +3,13 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Doc = CollectionEntry<'docs'>;
 
 // Sidebar order, mirrored from astro.config.mjs. Unknown prefixes sort last.
-const SECTION_ORDER = ['getting-started', 'guides', 'reference'];
+const SECTION_ORDER = ['getting-started', 'guides', 'reference', 'troubleshooting'];
 
 export const SECTION_LABELS: Record<string, string> = {
-  'getting-started': 'Getting Started',
+  'getting-started': 'Getting started',
   guides: 'Guides',
   reference: 'Reference',
+  troubleshooting: 'Troubleshooting',
 };
 
 export function section(doc: Doc): string {

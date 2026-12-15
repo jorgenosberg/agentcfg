@@ -3,6 +3,10 @@ title: Hook registration
 description: How agentcfg registers hook scripts in Claude Code, Codex, and Copilot.
 ---
 
+Read scripts before registering them. Hooks can run commands with your permissions.
+[Back up target settings](../discovery-and-import/) first. Agentcfg rewrites
+Copilot's managed hook file in full.
+
 Installing a hook script only copies or links the file. To make an agent run it, add a header line to the script's leading comment block, one per registration:
 
 ```sh

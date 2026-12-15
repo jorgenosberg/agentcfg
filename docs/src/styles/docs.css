@@ -1,39 +1,34 @@
-/*
- * Starlight overrides so the docs match the landing page: same monochrome
- * accent, same raised-surface colors (values mirror src/styles/theme.css),
- * and a flat sidebar. Code block colors are configured in astro.config.mjs
- * (expressiveCode) and reference the --agentcfg-* vars defined here.
- */
+@import './family.css';
 
-:root[data-theme='dark'] {
-  --sl-color-accent-low: #24272f;
-  --sl-color-accent: #c0c2c7;
-  --sl-color-accent-high: #eceef2;
-  --sl-color-text-accent: #eceef2;
-  --agentcfg-code-bg: #1e2026;
-  --agentcfg-border: #2c2f37;
+:root[data-theme] {
+  --sl-font: var(--family-sans);
+  --sl-font-mono: var(--family-mono);
+  --sl-line-height: 1.6;
+  --sl-text-body: 1rem;
+  --sl-color-bg: var(--family-bg);
+  --sl-color-bg-sidebar: var(--family-bg);
+  --sl-color-bg-nav: var(--family-bg);
+  --sl-color-white: var(--family-ink);
+  --sl-color-text: var(--family-ink);
+  --sl-color-accent: var(--family-accent);
+  --sl-color-text-accent: var(--family-accent);
+  --agentcfg-code-bg: var(--family-panel);
+  --agentcfg-border: var(--family-border);
+  --sl-nav-height: 3.5rem;
+  --sl-nav-pad-y: 0px;
 }
 
-:root[data-theme='light'] {
-  --sl-color-accent-low: #eceef2;
-  --sl-color-accent: #353841;
-  --sl-color-accent-high: #17181c;
-  --sl-color-text-accent: #17181c;
-  --agentcfg-code-bg: #f5f6f8;
-  --agentcfg-border: #e3e5ea;
+:root[data-has-sidebar] { --sl-content-width: var(--family-measure); }
+:focus-visible { outline: 2px solid var(--family-accent); outline-offset: 2px; }
+.sidebar-content a[aria-current="page"] {
+  background: var(--family-accent);
+  color: var(--family-bg);
 }
 
-/* Flat sidebar: same background as the content, separated by its border. */
-:root {
-  --sl-color-bg-sidebar: var(--sl-color-bg);
-}
-
-/* Match the landing page wordmark. */
-.site-title {
-  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--sl-color-white);
+@media (max-width: 40rem) {
+  :root[data-theme] { --sl-nav-height: 6rem; }
+  [data-has-sidebar] .page > header.header { padding-inline-end: var(--sl-nav-pad-x); }
+  starlight-menu-button button { top: calc(4.5rem - var(--sl-menu-button-size) / 2); }
 }
 
 /* Hide the fake terminal titlebar (three dots) on untitled code blocks so
@@ -50,7 +45,7 @@
   box-shadow: none;
 }
 
-/* With a monochrome accent, content links need the underline to stand out. */
+
 .sl-markdown-content a:not(:where(.not-content *)) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
