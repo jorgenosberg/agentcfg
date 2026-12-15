@@ -10,9 +10,10 @@ export default defineConfig({
   base: '/agentcfg/',
   integrations: [
     starlight({
-      title: 'agentcfg',
+      title: 'Agentcfg',
+      components: { Header: './src/components/Header.astro' },
       description:
-        'Sync skills, hooks, and instruction files across local AI coding agent configurations.',
+        'Keep skills, hooks and instructions in sync across coding agents.',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jorgenosberg/agentcfg' },
       ],
@@ -42,7 +43,7 @@ export default defineConfig({
       },
       sidebar: [
         {
-          label: 'Getting Started',
+          label: 'Getting started',
           items: [
             { label: 'Installation', slug: 'getting-started/installation' },
             { label: 'Quick start', slug: 'getting-started/quick-start' },
@@ -51,6 +52,7 @@ export default defineConfig({
         {
           label: 'Guides',
           items: [
+            { label: 'Using the tools together', slug: 'guides/using-the-tools-together' },
             { label: 'Source layout', slug: 'guides/source-layout' },
             { label: 'Discovery & import', slug: 'guides/discovery-and-import' },
             { label: 'Link vs copy', slug: 'guides/link-vs-copy' },
@@ -65,6 +67,10 @@ export default defineConfig({
             // new commands/subcommands appear here without touching this file.
             { label: 'CLI', items: [{ autogenerate: { directory: 'reference/cli' } }] },
           ],
+        },
+        {
+          label: 'Troubleshooting',
+          items: [{ label: 'Fix install problems', slug: 'troubleshooting/install' }],
         },
       ],
     }),

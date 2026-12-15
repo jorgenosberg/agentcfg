@@ -1,21 +1,66 @@
 ---
 title: Quick start
-description: Initialize agentcfg, discover agent directories, import existing config, and install it everywhere.
+description: Import a Claude Code skill and link it into Codex in a temporary home.
 ---
 
+[Install Agentcfg](../installation/) first. Run these commands in the same shell.
+The subshell keeps the temporary home separate from your usual settings.
+
+## Create a sample skill
+
+Start a child shell. Stop if any command fails.
+
 ```sh
-agentcfg init                          # writes config + creates source skeleton
-agentcfg discover                      # list known agent dirs found in $HOME
-agentcfg discover --paths              # show which paths the catalog checks
-agentcfg discover --add claude         # register a discovered agent as a target
-agentcfg discover --add-all            # register every discovered agent
-
-agentcfg import claude --all           # copy items from claude into source
-agentcfg import codex CLAUDE.md        # copy a single item
-
-agentcfg status                        # show install state across targets
-agentcfg install obsidian-cli          # install into every target
-agentcfg install obsidian-cli -t claude
+sh
 ```
 
-See [Discovery & import](../../guides/discovery-and-import/) and [Source layout](../../guides/source-layout/) for the concepts behind these commands, or the [CLI reference](../../reference/cli/agentcfg/) for every flag.
+```sh
+export AGENTCFG_HOME="$(mktemp -d)"
+test -d "$AGENTCFG_HOME" || exit 1
+mkdir -p "$AGENTCFG_HOME/.claude/skills/review" "$AGENTCFG_HOME/.codex"
+printf '%s\n' '---' 'name: review' 'description: Review a change' '---' 'List missing tests.' > "$AGENTCFG_HOME/.claude/skills/review/SKILL.md"
+```
+
+## Initialize and discover
+
+Initialization writes `.agentcfg/config.json` and creates the [source tree](../../guides/source-layout/)
+under the temporary home. The flag skips the setup wizard. Discovery alone only reads files.
+
+```sh
+agentcfg init --no-interactive
+agentcfg discover
+```
+
+Look for `claude` and `codex`. Check the paths before continuing.
+
+## Register both targets and import
+
+Registration saves the two destinations in the config. Import copies the skill
+to `.agentcfg/source/skills/review/`. The original stays in Claude Code.
+
+```sh
+agentcfg discover --add claude --add codex
+agentcfg import claude review
+```
+
+## Check and install
+
+With a source skill and registered targets, check where the skill is installed.
+Status reads both targets. Expect `unmanaged` for the original Claude Code
+skill and `n/a` for Codex.
+
+```sh
+agentcfg status
+```
+
+Install only into Codex. This writes a [link](../../guides/link-vs-copy/) under
+`.codex/skills/`. Check the result and leave the child shell.
+
+```sh
+agentcfg install review --target codex
+agentcfg status
+exit
+```
+
+The temporary files remain for inspection. For real targets, [back up your files](../../guides/discovery-and-import/)
+first. Run `agentcfg init` for guided setup if you have no config yet.

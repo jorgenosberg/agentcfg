@@ -1,31 +1,6 @@
-/*
- * Shared tokens for the custom landing page (src/pages/index.astro and
- * src/components/*). The gray values mirror Starlight's default palette so
- * the landing and the docs read as one site. Dark is the default; light
- * values apply when the theme script in Landing.astro sets
- * data-theme="light" (same attribute Starlight uses on docs pages).
- */
-:root {
-  --landing-bg: #17181c;
-  --landing-bg-raised: #1e2026;
-  --landing-border: #2c2f37;
-  --landing-fg: #eceef2;
-  --landing-text: #c0c2c7;
-  --landing-fg-muted: #888b96;
-  --landing-btn-bg: #eceef2;
-  --landing-btn-fg: #17181c;
-  --landing-font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: dark;
+.landing { max-width: 68rem; margin-inline: auto; }
+.landing h2 {
+  font-size: 1.375rem;
+  margin: 2rem 0 .5rem;
 }
-
-:root[data-theme='light'] {
-  --landing-bg: #ffffff;
-  --landing-bg-raised: #f5f6f8;
-  --landing-border: #e3e5ea;
-  --landing-fg: #17181c;
-  --landing-text: #353841;
-  --landing-fg-muted: #545861;
-  --landing-btn-bg: #17181c;
-  --landing-btn-fg: #ffffff;
-  color-scheme: light;
-}
+.landing a { color: var(--family-accent); }

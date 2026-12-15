@@ -1,0 +1,24 @@
+---
+import ProductNav from './ProductNav.astro';
+import Search from 'virtual:starlight/components/Search';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+---
+<div class="bar">
+  <ProductNav />
+  <div class="controls print:hidden">
+    <Search />
+    <ThemeSelect />
+    <LanguageSelect />
+    <SocialIcons />
+  </div>
+</div>
+<style>
+  .bar, .controls { display: flex; align-items: center; gap: 12px; }
+  .controls { gap: 20px; }
+  .bar { justify-content: space-between; height: 100%; }
+  @media (max-width: 40rem) {
+    .bar { display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 100%; gap: 0; }
+  }
+</style>

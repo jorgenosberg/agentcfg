@@ -2,75 +2,41 @@
 const base = import.meta.env.BASE_URL;
 ---
 
-<section class="hero">
-  <h1>Sync skills, hooks, and instruction files across AI coding agents</h1>
-  <p class="lede">
-    One source tree, symlinked or copied into Claude Code, Codex, Copilot, Gemini CLI,
-    Antigravity, OpenCode, and more. Most agent configs are just plain files, and agentcfg
-    manages them as such.
-  </p>
-  <div class="cta">
-    <a class="button" href={`${base}getting-started/installation/`}>Get started</a>
-    <a class="button secondary" href="https://github.com/jorgenosberg/agentcfg">View on GitHub</a>
+<section class="intro">
+  <div>
+    <p>Keep skills, hooks and instructions in sync across coding agents.</p>
+    <div class="actions">
+      <a href={`${base}getting-started/installation/`}>Installation</a>
+      <a href={`${base}getting-started/quick-start/`}>Quick start</a>
+    </div>
   </div>
+  <figure>
+    <figcaption>Diagram · One skill, two targets</figcaption>
+    <div class="example">
+      <pre>source/
+└─ skills/
+   └─ review/
+      └─ SKILL.md</pre>
+      <ul>
+        <li>Claude Code <strong>Original</strong></li>
+        <li>Codex <strong>Linked</strong></li>
+      </ul>
+    </div>
+  </figure>
 </section>
 
 <style>
-  .hero {
-    max-width: 42rem;
-    margin: 5rem auto 3.5rem;
-    padding: 0 1.5rem;
-    text-align: center;
-  }
-
-  h1 {
-    font-size: 2.25rem;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--landing-fg);
-    margin: 0 0 1rem;
-  }
-
-  .lede {
-    color: var(--landing-fg-muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  .button {
-    display: inline-block;
-    padding: 0.55rem 1.15rem;
-    border: 1px solid var(--landing-btn-bg);
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    background: var(--landing-btn-bg);
-    color: var(--landing-btn-fg);
-  }
-
-  .button.secondary {
-    background: transparent;
-    color: var(--landing-fg);
-    border-color: var(--landing-border);
-  }
-
-  .button.secondary:hover {
-    border-color: var(--landing-fg-muted);
-  }
-
-  @media (max-width: 40rem) {
-    h1 {
-      font-size: 1.75rem;
-    }
-  }
+  .intro, .example { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+  p { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; }
+  .actions { display: flex; gap: 20px; align-items: center; margin-top: 20px; font-weight: 600; }
+  .actions a:first-child { padding: 8px 16px; border-radius: var(--family-radius); background: var(--family-accent); color: var(--family-bg); text-decoration: none; }
+  figure { background: var(--family-panel); border: 1px solid var(--family-border); border-radius: var(--family-radius); padding: 16px; margin: 0; }
+  figcaption { color: var(--family-muted); margin-bottom: 12px; }
+  .example { font-size: .875rem; gap: 8px; }
+  pre { font-family: var(--family-mono); margin: 0; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li + li { margin-top: 8px; }
+  strong { display: block; color: var(--family-accent); }
+  @media (max-width: 52rem) { .intro { grid-template-columns: 1fr; } }
+  @media (max-width: 24rem) { .example { font-size: .75rem; } }
 </style>

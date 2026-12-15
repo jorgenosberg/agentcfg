@@ -1,53 +1,23 @@
 ---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import '../styles/theme.css';
 
-interface Props {
-  title: string;
-  description: string;
-}
-
 const { title, description } = Astro.props;
-const base = import.meta.env.BASE_URL;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <!--
-      Resolve the theme before first paint, using the same localStorage key
-      Starlight writes on docs pages, so the landing follows the toggle set
-      there and falls back to the OS preference.
-    -->
-    <script is:inline>
-      (() => {
-        let stored;
-        try {
-          stored = localStorage.getItem('starlight-theme');
-        } catch {}
-        const dark =
-          stored === 'dark' ||
-          (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
-  </head>
-  <body>
-    <header class="nav">
-      <div class="nav-inner">
-        <a class="wordmark" href={base}>agentcfg</a>
-        <nav>
-          <a href={`${base}getting-started/installation/`}>Docs</a>
-          <a href="https://github.com/jorgenosberg/agentcfg">GitHub</a>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <slot />
-    </main>
+<StarlightPage frontmatter={{
+  title,
+  description,
+  template: 'splash',
+  prev: false,
+  next: false,
+  head: [
+    { tag: 'title', content: title },
+    { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+  ],
+}}>
+  <div class="landing not-content">
+    <slot />
     <footer>
       <div class="footer-inner">
         <span>MIT Licensed</span>
@@ -57,84 +27,19 @@ const base = import.meta.env.BASE_URL;
         <a href="https://github.com/jorgenosberg/agentcfg/blob/main/CONTRIBUTING.md">Contributing</a>
       </div>
     </footer>
-  </body>
-</html>
+  </div>
+</StarlightPage>
 
 <style>
-  :global(html) {
-    background: var(--landing-bg);
-    color: var(--landing-text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  :global(body) {
-    margin: 0;
-  }
-
-  .nav {
-    border-bottom: 1px solid var(--landing-border);
-  }
-
-  .nav-inner,
-  .footer-inner {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 3.5rem;
-  }
-
-  .wordmark {
-    font-family: var(--landing-font-mono);
-    font-weight: 600;
-    font-size: 1rem;
-    color: var(--landing-fg);
-    text-decoration: none;
-  }
-
-  .nav nav {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .nav nav a {
-    color: var(--landing-fg-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-  }
-
-  .nav nav a:hover {
-    color: var(--landing-fg);
-  }
-
   footer {
-    border-top: 1px solid var(--landing-border);
-    margin-top: 5rem;
+    border-top: 1px solid var(--family-border);
+    margin-top: 3rem;
+    padding-block: 1.5rem;
   }
-
   .footer-inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    align-items: center;
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-    color: var(--landing-fg-muted);
-    font-size: 0.85rem;
-  }
-
-  footer a {
-    color: var(--landing-fg-muted);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    color: var(--landing-fg);
+    gap: 1rem;
+    font-size: .875rem;
   }
 </style>
