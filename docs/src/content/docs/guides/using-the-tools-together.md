@@ -3,9 +3,9 @@ title: Using the tools together
 description: Check which skills Agentctl will copy into an Agentsbx workspace.
 ---
 
-Agentcfg manages local files on its own. [Agentsbx](https://github.com/jorgenosberg/agentsbx#profiles)
+Agentcfg manages local files on its own. [Agentsbx](https://jorgenosberg.github.io/agentsbx/getting-started/quick-start/#create-the-profile)
 can create and list isolated workspaces without Agentctl.
-[Agentctl](https://github.com/jorgenosberg/agentctl#use) manages sessions in those
+[Agentctl](https://jorgenosberg.github.io/agentctl/guides/together/#refresh-skills) manages sessions in those
 workspaces from a desktop app or CLI. It uses Agentsbx for creation and Agentcfg for skills.
 
 ## Review skills before creating a workspace
