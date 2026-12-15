@@ -10,7 +10,7 @@ export default defineConfig({
   base: '/agentcfg/',
   integrations: [
     starlight({
-      title: 'Agentcfg',
+      title: 'agentcfg',
       components: { Header: './src/components/Header.astro' },
       description:
         'Keep skills, hooks and instructions in sync across coding agents.',
