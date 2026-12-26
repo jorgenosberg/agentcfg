@@ -21,6 +21,9 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jorgenosberg/agentcfg' },
       ],
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://jorgenosberg.github.io/agentcfg/preview.png' } },
+      ],
       customCss: ['./src/styles/docs.css'],
       // Muted syntax themes. Colors come from src/styles/family.css.
       expressiveCode: {
