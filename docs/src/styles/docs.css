@@ -26,8 +26,7 @@
 @media (max-width: 40rem) {
   :root[data-theme] { --sl-nav-height: 6rem; }
   [data-has-sidebar] .page > header.header { padding-inline-end: var(--sl-nav-pad-x); }
-  /* Starlight 0.41 and 0.43 use different menu markup. */
-  :is(starlight-menu-button button, .sl-menu-button) { top: calc(4.5rem - var(--sl-menu-button-size) / 2); }
+  .sl-menu-button { top: calc(4.5rem - var(--sl-menu-button-size) / 2); }
 }
 
 /* Home page sections. Markdown headings sit in a wrapper, plain ones don't. */
