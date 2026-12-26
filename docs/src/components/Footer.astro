@@ -1,0 +1,28 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const base = import.meta.env.BASE_URL;
+const files = `https://github.com/jorgenosberg${base}blob/main/`;
+const { hero } = Astro.locals.starlightRoute.entry.data;
+---
+<Default />
+{hero && (
+  <footer class="project">
+    <a href={`${files}LICENSE`}>MIT License</a>
+    {/* Only Agentcfg keeps a changelog. */}
+    {base === '/agentcfg/' && <a href={`${files}CHANGELOG.md`}>Changelog</a>}
+    <a href={`${files}SECURITY.md`}>Security</a>
+    <a href={`${files}CONTRIBUTING.md`}>Contributing</a>
+  </footer>
+)}
+<style>
+  .project {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid var(--family-border);
+    padding-block: 24px;
+    font-size: .875rem;
+  }
+  a { color: var(--family-accent); }
+</style>

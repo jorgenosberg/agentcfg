@@ -1,42 +1,33 @@
 ---
-const base = import.meta.env.BASE_URL;
----
+import HeroFigure from './HeroFigure.astro';
 
-<section class="intro">
+const base = import.meta.env.BASE_URL;
+const { title, description } = Astro.locals.starlightRoute.entry.data;
+---
+<section class="hero">
   <div>
-    <p>Keep skills, hooks and instructions in sync across coding agents.</p>
+    <h1 id="_top">{title}</h1>
+    <p>{description}</p>
     <div class="actions">
       <a href={`${base}getting-started/installation/`}>Installation</a>
       <a href={`${base}getting-started/quick-start/`}>Quick start</a>
     </div>
   </div>
-  <figure>
-    <figcaption>Diagram · One skill, two targets</figcaption>
-    <div class="example">
-      <pre>source/
-└─ skills/
-   └─ review/
-      └─ SKILL.md</pre>
-      <ul>
-        <li>Claude Code <strong>Original</strong></li>
-        <li>Codex <strong>Linked</strong></li>
-      </ul>
-    </div>
-  </figure>
+  <HeroFigure />
 </section>
-
 <style>
-  .intro, .example { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
-  p { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; }
-  .actions { display: flex; gap: 20px; align-items: center; margin-top: 20px; font-weight: 600; }
-  .actions a:first-child { padding: 8px 16px; border-radius: var(--family-radius); background: var(--family-accent); color: var(--family-bg); text-decoration: none; }
-  figure { background: var(--family-panel); border: 1px solid var(--family-border); border-radius: var(--family-radius); padding: 16px; margin: 0; }
-  figcaption { color: var(--family-muted); margin-bottom: 12px; }
-  .example { font-size: .875rem; gap: 8px; }
-  pre { font-family: var(--family-mono); margin: 0; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li + li { margin-top: 8px; }
-  strong { display: block; color: var(--family-accent); }
-  @media (max-width: 52rem) { .intro { grid-template-columns: 1fr; } }
-  @media (max-width: 24rem) { .example { font-size: .75rem; } }
+  .hero { display: grid; gap: 40px; align-items: start; padding-block: 40px 16px; }
+  .hero > * { min-width: 0; }
+  @media (min-width: 50rem) { .hero { grid-template-columns: 1fr 1fr; } }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.15; letter-spacing: -.04em; }
+  p { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.4; margin-block: 16px 24px; }
+  .actions { display: flex; gap: 20px; align-items: center; font-weight: 600; }
+  a { color: var(--family-accent); }
+  a:first-child {
+    padding: 8px 16px;
+    border-radius: var(--family-radius);
+    background: var(--family-accent);
+    color: var(--family-bg);
+    text-decoration: none;
+  }
 </style>

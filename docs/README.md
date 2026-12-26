@@ -17,15 +17,17 @@ Edit Cobra commands to change `docs/src/content/docs/reference/cli/`.
 Review and commit generated changes with the commands. The build produces
 static files in `docs/dist`. Mount that directory at `/agentcfg/` for preview.
 
-## Adopt the header in Agentsbx and Agentctl
+## Shared with Agentsbx and Agentctl
 
-Copy `docs/src/components/ProductNav.astro`, `docs/src/components/Header.astro`
-and `docs/src/styles/family.css` locally. Register the Header override in
-`docs/astro.config.mjs`. Use StarlightPage for custom pages. Match the token
-mapping and mobile menu offsets in `docs/src/styles/docs.css`. Set the HTML
-product slug in `docs/src/middleware.ts` and keep Starlight's theme provider.
-Set the current product's URL to `import.meta.env.BASE_URL`, update the
-repository link and base, and use the public Agentcfg URL for Agentcfg.
+These files must be identical in all three repositories. Change them here, then
+copy them to the other two:
+
+- `docs/src/components/`: `Header.astro`, `ProductNav.astro`, `Hero.astro`, `Footer.astro`
+- `docs/src/styles/`: `family.css`, `docs.css`
+
+They read the product from `import.meta.env.BASE_URL`. The home page title and
+tagline come from the page's `title` and `description`. Each site has its own
+`HeroFigure.astro`. Home pages need `hero` set to get the shared hero and footer.
 
 Use text until the approved 20 px flat marks are available. Check the home
 page and quick start in light and dark at 320, 768 and 1440 px. Check the

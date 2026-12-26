@@ -1,6 +1,0 @@
-.landing { max-width: 68rem; margin-inline: auto; }
-.landing h2 {
-  font-size: 1.375rem;
-  margin: 2rem 0 .5rem;
-}
-.landing a { color: var(--family-accent); }

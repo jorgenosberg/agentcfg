@@ -11,35 +11,35 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'agentcfg',
-      components: { Header: './src/components/Header.astro' },
+      components: {
+        Header: './src/components/Header.astro',
+        Hero: './src/components/Hero.astro',
+        Footer: './src/components/Footer.astro',
+      },
       description:
         'Keep skills, hooks and instructions in sync across coding agents.',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jorgenosberg/agentcfg' },
       ],
       customCss: ['./src/styles/docs.css'],
-      // Muted syntax themes + surfaces matching the landing page's install
-      // blocks (--agentcfg-* vars are defined in src/styles/docs.css).
+      // Muted syntax themes. Colors come from src/styles/family.css.
       expressiveCode: {
         themes: ['min-dark', 'min-light'],
         styleOverrides: {
           borderRadius: '8px',
-          borderColor: 'var(--agentcfg-border)',
-          codeBackground: 'var(--agentcfg-code-bg)',
+          borderColor: 'var(--family-border)',
+          codeBackground: 'var(--family-panel)',
           frames: {
             frameBoxShadowCssValue: 'none',
-            terminalBackground: 'var(--agentcfg-code-bg)',
-            terminalTitlebarBackground: 'var(--agentcfg-code-bg)',
-            terminalTitlebarBorderBottomColor: 'var(--agentcfg-border)',
+            terminalBackground: 'var(--family-panel)',
+            terminalTitlebarBackground: 'var(--family-panel)',
+            terminalTitlebarBorderBottomColor: 'var(--family-border)',
             terminalTitlebarDotsForeground: 'var(--sl-color-gray-4)',
-            editorBackground: 'var(--agentcfg-code-bg)',
-            editorActiveTabBackground: 'var(--agentcfg-code-bg)',
-            editorTabBarBackground: 'var(--agentcfg-code-bg)',
+            editorBackground: 'var(--family-panel)',
+            editorActiveTabBackground: 'var(--family-panel)',
+            editorTabBarBackground: 'var(--family-panel)',
           },
         },
-      },
-      editLink: {
-        baseUrl: 'https://github.com/jorgenosberg/agentcfg/edit/main/docs/',
       },
       sidebar: [
         {
