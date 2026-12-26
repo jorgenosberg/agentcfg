@@ -1,13 +1,14 @@
 ---
-const products = {
-  Agentcfg: import.meta.env.BASE_URL,
-  Agentsbx: 'https://jorgenosberg.github.io/agentsbx/',
-  Agentctl: 'https://jorgenosberg.github.io/agentctl/',
-};
+const base = import.meta.env.BASE_URL;
+const products = ['Agentcfg', 'Agentsbx', 'Agentctl'].map((name) => {
+  const path = `/${name.toLowerCase()}/`;
+  const current = path === base;
+  return { name, current, href: current ? base : `https://jorgenosberg.github.io${path}` };
+});
 ---
 <nav aria-label="Products">
-  {Object.entries(products).map(([name, href]) => (
-    <a href={href} aria-current={href === import.meta.env.BASE_URL ? 'true' : undefined}>{name}</a>
+  {products.map(({ name, current, href }) => (
+    <a href={href} aria-current={current ? 'true' : undefined}>{name}</a>
   ))}
 </nav>
 <style>

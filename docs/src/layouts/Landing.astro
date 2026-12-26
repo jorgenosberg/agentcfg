@@ -1,6 +1,5 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import '../styles/theme.css';
 
 const { title, description } = Astro.props;
 ---
@@ -9,6 +8,7 @@ const { title, description } = Astro.props;
   title,
   description,
   template: 'splash',
+  hero: { title },
   prev: false,
   next: false,
   head: [
@@ -16,30 +16,5 @@ const { title, description } = Astro.props;
     { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
   ],
 }}>
-  <div class="landing not-content">
-    <slot />
-    <footer>
-      <div class="footer-inner">
-        <span>MIT Licensed</span>
-        <a href="https://github.com/jorgenosberg/agentcfg/blob/main/LICENSE">License</a>
-        <a href="https://github.com/jorgenosberg/agentcfg/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/jorgenosberg/agentcfg/blob/main/SECURITY.md">Security</a>
-        <a href="https://github.com/jorgenosberg/agentcfg/blob/main/CONTRIBUTING.md">Contributing</a>
-      </div>
-    </footer>
-  </div>
+  <slot />
 </StarlightPage>
-
-<style>
-  footer {
-    border-top: 1px solid var(--family-border);
-    margin-top: 3rem;
-    padding-block: 1.5rem;
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    font-size: .875rem;
-  }
-</style>

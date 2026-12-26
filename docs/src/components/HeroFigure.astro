@@ -1,0 +1,23 @@
+<figure>
+  <figcaption>Diagram · One skill, two targets</figcaption>
+  <div class="example">
+    <pre>source/
+└─ skills/
+   └─ review/
+      └─ SKILL.md</pre>
+    <ul>
+      <li>Claude Code <strong>Original</strong></li>
+      <li>Codex <strong>Linked</strong></li>
+    </ul>
+  </div>
+</figure>
+<style>
+  figure { background: var(--family-panel); border: 1px solid var(--family-border); border-radius: var(--family-radius); padding: 16px; margin: 0; }
+  figcaption { color: var(--family-muted); margin-bottom: 12px; }
+  .example { display: grid; grid-template-columns: 1fr 1fr; align-items: center; font-size: .875rem; gap: 8px; }
+  pre { font-family: var(--family-mono); margin: 0; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li + li { margin-top: 8px; }
+  strong { display: block; color: var(--family-accent); }
+  @media (max-width: 24rem) { .example { font-size: .75rem; } }
+</style>

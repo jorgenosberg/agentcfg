@@ -8,31 +8,36 @@
   --sl-color-bg: var(--family-bg);
   --sl-color-bg-sidebar: var(--family-bg);
   --sl-color-bg-nav: var(--family-bg);
+  --sl-color-bg-inline-code: var(--family-panel);
   --sl-color-white: var(--family-ink);
   --sl-color-text: var(--family-ink);
+  --sl-color-text-invert: var(--family-bg);
+  --sl-color-hairline-shade: var(--family-border);
   --sl-color-accent: var(--family-accent);
+  --sl-color-accent-high: var(--family-accent);
   --sl-color-text-accent: var(--family-accent);
-  --agentcfg-code-bg: var(--family-panel);
-  --agentcfg-border: var(--family-border);
   --sl-nav-height: 3.5rem;
   --sl-nav-pad-y: 0px;
 }
 
 :root[data-has-sidebar] { --sl-content-width: var(--family-measure); }
 :focus-visible { outline: 2px solid var(--family-accent); outline-offset: 2px; }
-.sidebar-content a[aria-current="page"] {
-  background: var(--family-accent);
-  color: var(--family-bg);
-}
 
 @media (max-width: 40rem) {
   :root[data-theme] { --sl-nav-height: 6rem; }
   [data-has-sidebar] .page > header.header { padding-inline-end: var(--sl-nav-pad-x); }
-  starlight-menu-button button { top: calc(4.5rem - var(--sl-menu-button-size) / 2); }
+  /* Starlight 0.41 and 0.43 use different menu markup. */
+  :is(starlight-menu-button button, .sl-menu-button) { top: calc(4.5rem - var(--sl-menu-button-size) / 2); }
+}
+
+/* Home page sections. Markdown headings sit in a wrapper, plain ones don't. */
+[data-has-hero] .sl-markdown-content h2 { font-size: 1.5rem; }
+[data-has-hero] .sl-markdown-content :is(.sl-heading-wrapper, h2:not(.sl-heading-wrapper > *)) {
+  margin-top: 2.5rem;
 }
 
 /* Hide the fake terminal titlebar (three dots) on untitled code blocks so
-   they read as plain rounded boxes, like the landing page install blocks. */
+   they read as plain rounded boxes. */
 .expressive-code .frame.is-terminal:not(:has(.title:not(:empty))) .header {
   display: none;
 }
@@ -40,11 +45,10 @@
   border-radius: 8px;
 }
 
-/* Flat prev/next pagination cards, like the landing page feature cards. */
+/* Flat prev/next pagination cards. */
 .pagination-links a {
   box-shadow: none;
 }
-
 
 .sl-markdown-content a:not(:where(.not-content *)) {
   text-decoration: underline;
